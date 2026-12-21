@@ -1,0 +1,4 @@
+<resources>
+    <string name="tata_arrow_label">塔塔翻页</string>
+    <string name="tata_arrow_description">仅在你开启本轮辅助翻页后，核对前台游戏并点击你设置的右箭头位置。</string>
+</resources>

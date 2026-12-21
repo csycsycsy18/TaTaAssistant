@@ -1,0 +1,2056 @@
+{
+  "format": 1,
+  "uid": "3707003878771563",
+  "collections": [],
+  "videos": [
+    {
+      "bv": "BV1wDWx6BE3W",
+      "url": "https://www.bilibili.com/video/BV1wDWx6BE3W/",
+      "title": "BV1wDWx6BE3W",
+      "origin": "用户指定原片",
+      "status": "主线画面候选",
+      "media": "已分析用户原片"
+    }
+  ],
+  "members": [],
+  "analyses": [
+    {
+      "bv": "BV1wDWx6BE3W",
+      "hash": "7fce32ac135df4bde6fba495f9193ba134a089d1cafc601d8b0cb0e6a4355284",
+      "method": "hud-test-1",
+      "source": "授权本地原片",
+      "scenes": [
+        {
+          "chapter": 32,
+          "stage": 41,
+          "from": 1,
+          "to": 3,
+          "evidence": 2,
+          "towers": [
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": "cheerspring"
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": "solaflora"
+            },
+            {
+              "row": 5,
+              "col": 3,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": "ordinary-zobo"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 45,
+          "from": 4,
+          "to": 6,
+          "evidence": 5,
+          "towers": [
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": "serrabloom"
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "ordinary-zobo"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 50,
+          "from": 7,
+          "to": 9,
+          "evidence": 8,
+          "towers": [
+            {
+              "row": 1,
+              "col": 3,
+              "ref": "blitzmane"
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": "serrabloom"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 54,
+          "from": 10,
+          "to": 12,
+          "evidence": 11,
+          "towers": [
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": "blitzmane"
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 55,
+          "from": 13,
+          "to": 15,
+          "evidence": 14,
+          "towers": [
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": "serrabloom"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "frostique"
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "monster-1138"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 60,
+          "from": 16,
+          "to": 18,
+          "evidence": 17,
+          "towers": [
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 3,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": "monster-1128"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "monster-1138"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 60,
+          "from": 19,
+          "to": 21,
+          "evidence": 20,
+          "towers": [
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 3,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": "monster-1128"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "monster-1138"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 64,
+          "from": 22,
+          "to": 24,
+          "evidence": 23,
+          "towers": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": "monster-1128"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 69,
+          "from": 25,
+          "to": 27,
+          "evidence": 26,
+          "towers": [
+            {
+              "row": 1,
+              "col": 2,
+              "ref": "blitzmane"
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": "serrabloom"
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "zapantler"
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 70,
+          "from": 28,
+          "to": 30,
+          "evidence": 29,
+          "towers": [
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": "blitzmane"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": "monster-1138"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "ordinary-zobo"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 74,
+          "from": 31,
+          "to": 33,
+          "evidence": 32,
+          "towers": [
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": "capypapa"
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": null
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": "cowboy-zobo"
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": "monster-1138"
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": "monster-1128"
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "monster-1128"
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 75,
+          "from": 34,
+          "to": 36,
+          "evidence": 35,
+          "towers": [
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": "lickflicker"
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 4,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 1,
+              "ref": "capypapa"
+            },
+            {
+              "row": 5,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 5,
+              "col": 4,
+              "ref": "tideon"
+            },
+            {
+              "row": 5,
+              "col": 5,
+              "ref": "zapantler"
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": "bugler-zobo"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "chapter": 32,
+          "stage": 80,
+          "from": 37,
+          "to": 39,
+          "evidence": 38,
+          "towers": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": "blitzmane"
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": "frostique"
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": "serrabloom"
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": "hellhound"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": "zapantler"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": "kitjitsu"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": "azurion"
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": "tideon"
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": "lickflicker"
+            },
+            {
+              "row": 4,
+              "col": 3,
+              "ref": "capypapa"
+            }
+          ],
+          "enemies": [
+            {
+              "row": 1,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 1,
+              "col": 5,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 2,
+              "col": 5,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "ref": "ordinary-zobo"
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 3,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 4,
+              "ref": null
+            },
+            {
+              "row": 3,
+              "col": 5,
+              "ref": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checked": "2026-12-05T11:03:21.833Z",
+  "directory": "未完成：B站 -352 -352"
+}

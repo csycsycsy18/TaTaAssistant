@@ -1,0 +1,17 @@
+.env*
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.jks
+*.keystore
+*.apk
+*.mp4
+local.properties
+.gradle/
+.idea/
+.kotlin/
+build/
+__pycache__/
+.venv/
+deps/
+*.log

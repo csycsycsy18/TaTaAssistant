@@ -1,0 +1,14 @@
+CREATE TABLE campaign_sources(id INTEGER PRIMARY KEY,label TEXT NOT NULL,url TEXT,status TEXT NOT NULL);
+CREATE TABLE enemies(id TEXT PRIMARY KEY,name TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('普通','首领')),element TEXT NOT NULL,portrait TEXT NOT NULL,range_rating TEXT,speed_rating TEXT,mechanism TEXT,source INTEGER NOT NULL REFERENCES campaign_sources);
+CREATE TABLE enemy_skills(id INTEGER PRIMARY KEY,enemy TEXT NOT NULL REFERENCES enemies,name TEXT NOT NULL,description TEXT,initial_cooldown TEXT,cooldown TEXT,verified_period_seconds REAL CHECK(verified_period_seconds>0));
+CREATE TABLE element_matchups(attacker TEXT NOT NULL,defender TEXT NOT NULL,multiplier REAL NOT NULL,PRIMARY KEY(attacker,defender));
+CREATE TABLE guides(id INTEGER PRIMARY KEY,title TEXT NOT NULL,source INTEGER NOT NULL REFERENCES campaign_sources,chapter INTEGER NOT NULL CHECK(chapter>0),first_stage INTEGER NOT NULL,last_stage INTEGER NOT NULL CHECK(first_stage BETWEEN 1 AND last_stage AND last_stage<=80),conditions TEXT,status TEXT NOT NULL);
+CREATE TABLE formations(id INTEGER PRIMARY KEY,guide INTEGER NOT NULL REFERENCES guides,UNIQUE(id,guide));
+CREATE TABLE guide_stages(id INTEGER PRIMARY KEY,guide INTEGER NOT NULL REFERENCES guides,stage INTEGER NOT NULL CHECK(stage BETWEEN 1 AND 80),formation INTEGER,result TEXT,tactics TEXT,UNIQUE(guide,stage),FOREIGN KEY(formation,guide) REFERENCES formations(id,guide));
+CREATE TABLE stage_enemies(stage INTEGER NOT NULL REFERENCES guide_stages,enemy TEXT NOT NULL REFERENCES enemies,quantity INTEGER CHECK(quantity>0),PRIMARY KEY(stage,enemy));
+CREATE TABLE formation_members(id INTEGER PRIMARY KEY,formation INTEGER NOT NULL REFERENCES formations,form TEXT REFERENCES forms,seen_name TEXT,position_note TEXT,role TEXT,replacement TEXT,observed_build TEXT,status TEXT NOT NULL,UNIQUE(formation,form));
+CREATE TABLE battle_notes(id INTEGER PRIMARY KEY,enemy TEXT REFERENCES enemies,stage INTEGER REFERENCES guide_stages,source INTEGER NOT NULL REFERENCES campaign_sources,observation TEXT NOT NULL,status TEXT NOT NULL,CHECK(enemy IS NOT NULL OR stage IS NOT NULL));
+CREATE VIEW campaign_attacks AS SELECT id,species_id,name,stage,element,role,skill AS attack_name,skill_detail AS attack_description FROM forms;
+CREATE INDEX stage_enemy_lookup ON stage_enemies(enemy);
+CREATE INDEX member_form_lookup ON formation_members(form);
+CREATE TABLE campaign_version(version INTEGER PRIMARY KEY);

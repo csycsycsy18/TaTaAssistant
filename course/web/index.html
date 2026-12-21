@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>塔塔攻略站</title>
+<link rel="stylesheet" href="layout.css?v=6"><style>[v-cloak]{display:none}</style>
+<div id="app" v-cloak><header><div><img class="logo" src="img/firefox.png" alt=""><strong>塔塔攻略站</strong><span>{{admin?'审核工作台':'玩家手册'}}</span><button class="bookbtn" @click="openBook(false)">塔塔图鉴</button><button class="zbtn" @click="showEnemies">臭臭图鉴</button><button class="primary postBtn" v-if="!admin" @click="composeGuide">发布攻略</button><button v-else class="primary" @click="openQueue">审核投稿 · {{queue.length}}</button><button class="ideasBtn" @click="ideasOpen">评论建议</button><button v-if="admin" class="primary postBtn" @click="launchPost">投放攻略</button><button @click="toggle">{{admin?'退出':'管理员登录'}}</button></div></header>
+<div v-if="msg" class="msg" role="status">{{msg}}</div>
+<div v-if="admin" class="overview"><button v-for="(t,i) in ['全部阵容','待核阵容','已发布','有反馈的阵容']" :class="{active:mode===i}" @click="editing=0;mode=i;chapter=0;stage='';slot=0"><b>{{items.filter(g=>matches(g,i)).length}}</b>{{t}}</button></div>
+<dialog class="zbook" ref="zbook" aria-label="臭臭图鉴">
+<div class="zhead"><div class="line"><h2>臭臭图鉴 <small>{{zlist.length}} / {{zobos.length}}</small></h2><button @click="$refs.zbook.close()">关闭</button></div>
+<div class="zfilters"><input v-model="zq" type="search" placeholder="搜索臭臭或技能名称"><select aria-label="臭臭类型" v-model="zk"><option value="">全部类型</option><option>普通</option><option>首领</option></select><select aria-label="臭臭属性" v-model="ze"><option value="">全部属性</option><option v-for="el in ['无','水','火','草','土','电']" :value="el">{{el}}属性</option></select></div></div>
+<p v-if="!zlist.length">{{zerr||(zobos.length?'没有符合条件的臭臭，请调整筛选条件。':'正在读取图鉴…')}}</p>
+<div class="zgrid"><article v-for="e in zlist" :key="e.id">
+<div class="ztitle"><img :src="'enemies/'+e.portrait" :alt="e.name"><div><small>{{e.kind}} · {{e.element}}属性</small><h3>{{e.name}}</h3></div></div>
+<small>射程 {{e.range_rating||'—'}}　移速 {{e.speed_rating||'—'}}</small>
+<p v-if="e.mechanism">{{e.mechanism}}</p>
+<div v-for="k in e.skills" class="zskill"><b>{{k.name}}</b><p>{{k.description}}</p><small>初始冷却 {{k.initial_cooldown||'—'}}　冷却 {{k.cooldown||'—'}}</small></div>
+</article></div></dialog>
+<dialog class="book" ref="book"><button style="float:right" @click="$refs.book.close()">关闭</button><h2>{{picking?'选择替换形态':'塔塔图鉴'}}</h2><input placeholder="搜索塔塔名称" v-model="query" @input="chain=focusId=''"><p>{{Object.keys(forms).length}} 个形态 · {{new Set(Object.values(forms).map(f=>f[1])).size}} 条进化链</p><p v-if="!Object.keys(results).length">没有找到匹配的塔塔，试试输入名字中的一两个字。</p><div class="cards" ref="catalog"><button v-for="(f,k) in results" @click="pick(k)" :class="{active:focusId===k}"><img :src="'img/'+k+'.png'" loading="lazy">{{f[0]}}</button></div><p v-if="focusId">同一进化链 · {{Object.values(forms).filter(f=>f[1]===forms[focusId][1]).map(f=>f[0]).join(' / ')}}</p></dialog>
+<div class="home" v-if="!admin&&!items.length&&Object.keys(forms).length">
+<div class="hero"><small>塔塔冒险队　 /　 玩家手册</small><h1>认识你的塔塔伙伴</h1><p>{{Object.keys(forms).length}} 种形态，{{new Set(Object.values(forms).map(f=>f[1])).size}} 条进化链</p><button @click="openBook(false)">浏览图鉴　→</button><img src="img/cheerspring.png" alt="星兔姬"><img src="img/firefox.png" alt="眯眯狐"></div>
+<div class="line"><h2>探索进化链</h2><small>点选查看同系形态</small></div>
+<div class="families"><article v-for="id in ['blitzmane','orchitoria','tideon']"><button @click="family(id)"><img :src="'img/'+id+'.png'" alt=""><div><b>{{name(id)}}</b><small>共 {{siblings(id).length}} 种形态</small></div><span>›</span></button></article></div>
+<div class="notice"><div><h3>暂无已发布攻略</h3><p class="sub">欢迎分享第一套阵容，管理员审核通过后将在这里展示。</p></div><button @click="refresh">刷新列表</button><button class="primary" @click="composeGuide">我要投稿</button></div></div>
+<main v-else-if="admin||items.length"><aside><div class="line"><h2>攻略列表</h2><button class="refresh" @click="refresh">刷新列表</button></div><select v-if="chapters.length>1" aria-label="按章节筛选" v-model="chapter"><option :value="0">全部章节</option><option v-for="c in chapters" :value="c">第 {{c}} 章</option></select><input placeholder="输入关卡 1–80" type="number" min="1" max="80" inputmode="numeric" v-model="stage" @input="slot=0"><nav><button v-for="g in filtered" :class="{active:g===cur}" @click="chosen=g.id;slot=0"><b>{{g.chapter}}章 · {{range(g)}}</b><small>{{g.cells.includes('?')?'待核 · ':''}}{{g.published?'已发布':'草稿'}} {{g.notes.length?'· '+g.notes.length+'条':''}}</small></button></nav><p v-if="!filtered.length">{{invalid?"请输入 1 至 80 的整数":"暂无匹配攻略"}}</p></aside>
+<section v-if="cur"><div class="line"><h2>第 {{cur.chapter}} 章 · {{range(cur)}} 关</h2><span class="badge">上阵 {{cur.cells.filter(Boolean).length}} / 15</span></div><div class="grid"><button v-for="(id,i) in cur.cells" :class="{picked:i===slot,unknown:id==='?'}" @click="slot=i" :aria-label="pos(i)+name(id)"><img v-if="forms[id]" :src="'img/'+id+'.png'" :alt="name(id)"><span v-else>{{id==='?'?'待核':'·'}}</span></button></div><div class="line"><small>点选格子查看站位</small><small>{{admin?'待核 '+cur.cells.filter(x=>x==='?').length+' 格':pos(slot)}}</small></div></section>
+<section v-else><h2>{{admin||items.length?'没有符合条件的攻略':'暂无已发布攻略'}}</h2><div class="intro" v-if="admin||items.length">请清除关卡条件或切换分类。<br><button @click="stage='';chapter=0;mode=0">显示全部</button></div><div class="intro" v-else>玩家可以先浏览图鉴，查看不同形态的进化关系。攻略发布后，输入关卡即可查看站位并提交纠错。<p><button @click="openBook(false)">浏览图鉴</button></p><h3>维护攻略</h3>管理员登录后，可以校对阵容、发布攻略和处理玩家反馈。<p><button class="primary" @click="toggle">进入审核工作台</button></p></div></section>
+<aside v-if="cur"><div class="identity"><img v-if="forms[cur.cells[slot]]" :src="'img/'+cur.cells[slot]+'.png'" alt=""><div><small>{{pos(slot)}}</small><h2>{{name(cur.cells[slot])}}</h2></div><button v-if="forms[cur.cells[slot]]" class="refresh" style="margin-left:auto" @click="family(cur.cells[slot])">进化链</button></div>
+<template v-if="admin"><div class="tools"><button @click="openBook(true)">按图选塔</button><button v-if="cur.cells.includes('?')" @click="nextUnknown">下一待核格</button></div><p>版本 {{cur.version}} · {{cur.published?'已发布':'草稿'}}</p><label>更换塔塔</label><select v-model="cur.cells[slot]" @change="editing=cur.id"><option :value="null">空位</option><option value="?">待确认</option><option v-for="(f,k) in forms" :value="k">{{f[0]}}</option></select><button @click="save(false)">保存为草稿</button><button class="primary" @click="save(true)">发布攻略</button><p>保存为草稿会撤下已发布的攻略。</p><h3>待处理反馈</h3><p v-if="!cur.notes.length">暂无反馈</p><p v-for="n in cur.notes">{{n.text}} <button @click="done(n.id)">标记已处理</button></p></template>
+<template v-else><label>发现站位有误？</label><input v-model="note" maxlength="210" placeholder="这里有什么问题？"><button class="primary" @click="send">提交纠错</button></template></aside></main>
+<dialog ref="compose" class="contribute" @cancel="sending&&$event.preventDefault()">
+<div class="line"><h2>攻略投稿</h2><button :disabled="sending" @click="$refs.compose.close()">关闭</button></div>
+<p class="sub">选择格子，再点塔塔放入。投稿先交管理员审核，通过后公开。</p>
+<form v-if="entry" @submit.prevent="contribute">
+<div class="line"><label>章节<input type="number" min="1" max="999" required v-model.number="entry.chapter"></label><label>起始关<input type="number" min="1" max="80" required v-model.number="entry.start"></label><label>结束关<input type="number" :min="entry.start||1" max="80" required v-model.number="entry.end"></label></div>
+<div class="builder">
+<div><div class="line"><b>上阵 {{entry.cells.filter(Boolean).length}} / 15</b><button type="button" @click="putTower(null)">清空选中格</button></div>
+<div class="grid"><button type="button" v-for="(v,i) in entry.cells" :aria-label="pos(i)+name(v)" :class="{picked:place===i}" @click="place=i"><img v-if="v" :src="'img/'+v+'.png'" :alt="name(v)"><span v-else>·</span></button></div></div>
+<div><b>{{pos(place)}} · {{name(entry.cells[place])}}</b><input placeholder="搜索要上阵的塔塔" v-model="search">
+<div class="cards"><button type="button" v-for="[k,v] in choices" @click="putTower(k)"><img :src="'img/'+k+'.png'" loading="lazy">{{v[0]}}</button></div><small v-if="!choices.length">没有匹配的塔塔</small></div></div>
+<input placeholder="给管理员的说明（选填，仅审核可见）" maxlength="240" v-model="entry.memo">
+<div class="line"><small role="alert">{{result}}</small><button class="primary" :disabled="sending||!entry.cells.some(Boolean)">提交审核</button></div>
+</form></dialog>
+<dialog ref="queue" class="review"><div class="line"><h2>待审核投稿</h2><button @click="$refs.queue.close()">关闭</button></div>
+<p role="status">{{result}}</p><p v-if="!queue.length">暂无待审核投稿</p>
+<article v-for="g in queue" :key="g.id"><b>#{{g.id}} · 第 {{g.chapter}} 章 · {{range(g)}} 关</b><p>{{g.memo||'未附说明'}}</p>
+<div class="grid"><div class="mini" v-for="id in g.cells"><img v-if="id" :src="'img/'+id+'.png'" :alt="name(id)" :title="name(id)"><span v-else>·</span></div></div>
+<small>{{g.cells.filter(Boolean).map(name).join('、')}}</small>
+<div class="line"><button :disabled="sending" @click="decide(g,false)">拒绝投稿</button><button :disabled="sending" class="primary" @click="decide(g,true)">通过并发布</button></div></article></dialog>
+<dialog ref="post">
+<div class="line"><h2>投放攻略</h2><button @click="$refs.post.close()">关闭</button></div>
+<p class="sub">选择已核对的阵容。投放后玩家刷新网页或在助手中同步即可查看。</p>
+<label>选择攻略<select v-model="postId"><option v-for="g in items" :value="g.id">第 {{g.chapter}} 章 · {{range(g)}} 关 · #{{g.id}} {{g.published?'已发布':'草稿'}}</option></select></label>
+<template v-if="draft"><div class="grid"><div v-for="id in draft.cells" class="mini"><img v-if="forms[id]" :src="'img/'+id+'.png'" :alt="name(id)"><span v-else>{{id==='?'?'待核':'·'}}</span></div></div>
+<p>上阵 {{draft.cells.filter(Boolean).length}} 只 · 待核 {{draft.cells.filter(i=>i==='?').length}} 格</p>
+<p role="alert">{{modalMsg}}</p>
+<div class="tools"><button @click="jumpDraft">返回核对</button><button class="primary" :disabled="posting||draft.cells.includes('?')" @click="postGuide">{{draft.published?'更新已发布攻略':'确认投放'}}</button></div></template>
+</dialog>
+<dialog ref="ideas" class="ideas">
+<div class="line"><h2>评论建议</h2><button @click="$refs.ideas.close()">关闭</button></div>
+<p class="sub">给维护者留言，可反馈界面、功能或使用问题。仅管理员可查阅。</p>
+<textarea v-model="idea" maxlength="240" placeholder="希望改进哪些地方？"></textarea>
+<div class="line"><small>{{idea.length}} / 240</small><button class="primary" :disabled="posting||!idea.trim()" @click="submitIdea">提交建议</button></div>
+<p role="status">{{modalMsg}}</p>
+<template v-if="admin"><h3>建议记录 · {{ideas.filter(i=>!i.done).length}} 条待处理</h3><p v-if="!ideas.length">暂无建议</p>
+<article v-for="i in ideas" :key="i.id"><p>{{i.text}}</p><div class="line"><small>{{i.created}} UTC</small><small v-if="i.done">已处理</small><button v-else @click="resolveIdea(i)">处理完成</button></div></article></template>
+</dialog>
+<dialog ref="login"><form @submit.prevent="enter"><h2>管理员登录</h2><input type="password" v-model="key" placeholder="管理员口令" required><button class="primary">进入工作台</button> <button type="button" @click="$refs.login.close()">取消</button></form></dialog></div>
+<script src="vue.js"></script><script>
+const app=Vue.createApp({
+data:()=>({zobos:[],zq:'',zk:'',ze:'',zerr:'',chapter:0,queue:[],entry:null,place:0,search:'',result:'',sending:false,postId:null,idea:"",ideas:[],modalMsg:"",posting:false,chain:"",editing:0,mode:0,focusId:'',query:'',picking:false,forms:{},items:[],admin:false,key:'',slot:0,stage:'',chosen:0,msg:'',note:''}),
+computed:{zlist(){return this.zobos.filter(e=>(!this.zk||e.kind===this.zk)&&(!this.ze||e.element===this.ze)&&[e.name,...e.skills.map(k=>k.name)].some(n=>n.includes(this.zq.trim())))},chapters(){return [...new Set(this.items.map(g=>g.chapter))].sort((a,b)=>a-b)},choices(){return Object.entries(this.forms).filter(([k,f])=>f[0].includes(this.search.trim()))},draft(){return this.items.find(g=>g.id===this.postId)},invalid(){return this.stage!==''&&(!Number.isInteger(this.stage)||this.stage<1||this.stage>80)},results(){return Object.fromEntries((this.chain&&!this.query?this.siblings(this.chain):Object.entries(this.forms)).filter(([k,f])=>f[0].includes(this.query.trim())))},filtered(){if(this.invalid)return [];return this.items.filter(g=>!this.chapter||g.chapter===this.chapter).filter(g=>this.matches(g,this.mode===1&&g.id===this.editing?0:this.mode)).filter(g=>this.stage===''||g.start<=this.stage&&g.end>=this.stage)},cur(){return this.filtered.find(g=>g.id===this.chosen)||this.filtered[0]}},
+watch:{'cur.id'(){this.note='';this.msg=''},slot(){this.note='';this.msg=''}},
+methods:{
+async showEnemies(){
+ this.zk=this.ze=this.zq=this.zerr=''
+ this.$refs.zbook.showModal()
+ this.$refs.zbook.scrollTop=0
+ if(this.zobos.length)return
+ try{const r=await fetch('enemies/list.json');if(!r.ok)throw Error();this.zobos=await r.json()}
+ catch{this.zerr='图鉴加载失败，请关闭后重试'}
+},
+composeGuide(){if(!this.entry){this.entry={chapter:this.cur?.chapter||41,start:this.cur?.start||1,end:this.cur?.end||1,cells:Array(25).fill(null),memo:''};this.place=0}this.search='';this.result='';this.$refs.compose.showModal()},
+putTower(k){
+let cells=this.entry.cells
+if(k&&cells.some((id,i)=>i!==this.place&&id&&this.forms[id][1]===this.forms[k][1])){this.result='同一进化链只能上阵一次';return}
+if(k&&!cells[this.place]&&cells.filter(Boolean).length>=15){this.result='最多上阵15只';return}
+cells[this.place]=k;this.result='';this.search=''
+if(k){const next=cells.findIndex((v,i)=>i>this.place&&!v);if(next>=0)this.place=next}
+},
+async contribute(){
+if(this.sending)return
+this.sending=true
+try{let resp=await this.api('submissions','POST',this.entry);this.$refs.compose.close();this.entry=null;this.msg='投稿 #'+resp.id+' 已提交，管理员审核通过后才会公开。'}
+catch(e){this.result=e.message}finally{this.sending=false}
+},
+async openQueue(){this.result='';this.queue=await this.api('submissions');this.$refs.queue.showModal()},
+async decide(g,approve){
+if(this.sending)return
+this.sending=true
+try{
+const res=await this.api('submissions/'+g.id+'/review','POST',{approve})
+this.queue=this.queue.filter(x=>x.id!==g.id)
+this.result='投稿 #'+g.id+(approve?' 已通过并发布':' 已拒绝')
+if(approve){const updated=await this.api('guides?editor=true');if(this.admin)this.items=updated.map(x=>this.items.find(i=>i.id===x.id)||x)}
+}catch(e){this.result=e.message}finally{this.sending=false}
+},
+launchPost(){this.postId=this.cur?.id||this.items[0]?.id;this.modalMsg='';this.$refs.post.showModal()},
+jumpDraft(){this.stage='';this.chapter=0;this.mode=0;this.chosen=this.postId;this.slot=Math.max(0,this.draft.cells.indexOf('?'));this.$refs.post.close()},
+async postGuide(){let g=this.draft;if(!g||this.posting)return;this.posting=true;try{
+await this.api('guides/'+g.id,'PUT',{version:g.version,cells:g.cells,publish:true})
+g.version++;g.published=true;this.jumpDraft();this.$nextTick(()=>{this.msg='已投放第 '+g.chapter+' 章 '+this.range(g)+' 关，手机可同步查看'})
+}catch(e){this.modalMsg=e.message}finally{this.posting=false}},
+async ideasOpen(){this.modalMsg='';this.ideas=[];this.$refs.ideas.showModal();if(this.admin)try{this.ideas=await this.api('suggestions')}catch(e){this.modalMsg=e.message}},
+async submitIdea(){if(this.posting||!this.idea.trim())return;this.posting=true;try{await this.api('suggestions','POST',{text:this.idea.trim()});this.idea='';this.modalMsg='建议已提交';if(this.admin)this.ideas=await this.api('suggestions')}catch(e){this.modalMsg=e.message}finally{this.posting=false}},
+async resolveIdea(i){try{await this.api('suggestions/'+i.id+'/resolve','POST');i.done=true}catch(e){this.modalMsg=e.message}},
+matches(g,i){return [true,g.cells.includes('?'),g.published,g.notes.length>0][i]},
+nextUnknown(){let a=this.cur.cells;let n=a.indexOf('?',this.slot+1);this.slot=n<0?a.indexOf('?'):n},
+siblings(id){return Object.entries(this.forms).filter(([k,f])=>f[1]===this.forms[id]?.[1])},
+family(id){this.openBook(false);this.chain=id;this.focusId=id},
+openBook(p){this.chain='';this.$refs.catalog.scrollTop=0;this.picking=p;this.query='';this.focusId='';this.$refs.book.showModal()},
+pick(k){if(this.picking&&this.admin&&this.cur){this.editing=this.cur.id;this.cur.cells[this.slot]=k;this.$refs.book.close()}else this.focusId=k},
+pos:i=>'第'+(1+Math.floor(i/5))+'行第'+(i%5+1)+'列',range:g=>g.start===g.end?g.start:g.start+'–'+g.end,
+name(id){return this.forms[id]?.[0]||(id?'待确认':'空位')},
+async api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json','X-Key':encodeURIComponent(this.key)},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'请检查输入');return data},
+async refresh(){const role=this.admin;const rows=await this.api('guides?editor='+role);if(role!==this.admin)return;this.items=rows;if(role){const q=await this.api('submissions');if(this.admin)this.queue=q}this.editing=0;this.msg=''},
+async enter(){this.$refs.login.close();try{const rows=await this.api('guides?editor=true');this.queue=await this.api('submissions');this.items=rows;this.admin=true;this.msg=''}catch(e){this.admin=false;this.key='';throw e}},
+async toggle(){this.ideas=[];this.idea="";this.slot=0;this.note='';this.editing=0;this.stage='';this.chapter=0;this.queue=[];this.mode=0;this.key='';if(!this.admin)return this.$refs.login.showModal();this.admin=false;this.items=[];await this.refresh()},
+async save(publish){let g=this.cur;await this.api('guides/'+g.id,'PUT',{cells:g.cells,version:g.version,publish});await this.refresh();this.msg=publish?'攻略已发布':'已保存草稿'},
+async send(){if(!this.note.trim())return this.msg='请填写纠错内容';await this.api('guides/'+this.cur.id+'/notes','POST',{text:this.pos(this.slot)+' '+this.note});this.msg='纠错已提交';this.note=''},
+async done(i){await this.api('notes/'+i+'/resolve','POST');await this.refresh()}},
+async mounted(){this.forms=await this.api('forms');await this.refresh()}
+});app.config.errorHandler=(err,vm)=>{vm.msg=err.message};app.mount('#app')
+</script></html>

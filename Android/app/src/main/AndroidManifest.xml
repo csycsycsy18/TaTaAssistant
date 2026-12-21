@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:networkSecurityConfig="@xml/tata_loopback"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TaTaAssistant">
+        <activity android:name=".SharedGuidesActivity" android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.TaTaAssistant"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".scan.CaptureActionActivity" android:exported="false"
+            android:taskAffinity="com.tataassistant.app.captureAction"
+            android:excludeFromRecents="true" android:theme="@android:style/Theme.Material.NoActionBar" />
+        <activity android:name=".campaign.CampaignActivity" android:exported="false" /><activity android:name=".reference.ReferenceActivity" android:exported="false" />
+        <activity android:name=".scan.FishingActivity" android:exported="false" />
+        <activity android:name=".campaign.PushActivity" android:exported="false" />
+        <activity android:name=".CatalogActivity" android:exported="false" />
+        <activity android:name=".scan.ScanActivity" android:exported="false" />
+        <service android:name=".scan.ScanService" android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+        <service android:name=".scan.ArrowService" android:exported="true"
+            android:label="@string/tata_arrow_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/tata_arrow_service" />
+        </service>
+    </application>
+
+</manifest>
+
+
+
+

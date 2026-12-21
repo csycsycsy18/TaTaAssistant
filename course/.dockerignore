@@ -1,0 +1,7 @@
+*
+!main.py
+!web
+!web/**
+!requirements.txt
+!schema.sql
+!seed.json
