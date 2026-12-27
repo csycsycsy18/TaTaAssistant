@@ -1,5 +1,13 @@
 # 塔塔助手与攻略站
 
+## 安卓版下载
+
+**[下载塔塔小队长 APK](https://github.com/csycsycsy18/TaTaAssistant/releases/download/android-20261227/TaTaCaptain-20261227.apk)** · [发布说明及 SHA-256 校验值](https://github.com/csycsycsy18/TaTaAssistant/releases/tag/android-20261227)
+
+2026-12-27 调试版，约 73 MiB，支持 Android 7.0 及以上。覆盖安装需要新旧版本签名一致，请先备份重要数据。
+
+## 项目简介
+
 安卓端负责攻略录像分析、阵容管理和游戏辅助。网页端支持查询阵容、图鉴检索、玩家投稿、建议反馈与管理员审核。
 
 ## 本地启动
